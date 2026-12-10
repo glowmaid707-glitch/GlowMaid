@@ -11,7 +11,7 @@
 body {
   margin: 0; min-height: 100vh; color: var(--ink);
   background: var(--surface);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 a { color: var(--teal); }
 button { font: inherit; }
@@ -155,3 +155,14 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 .email-auth-links button { padding:4px 0; border:0; background:transparent; color:var(--teal); font-size:.82rem; font-weight:700; text-decoration:underline; cursor:pointer; }
 .email-auth-links button:disabled { cursor:not-allowed; opacity:.55; }
 .email-auth-links button[hidden] { display:none; }
+
+/* Match the clean GlowMaid typography used on the main website. */
+.brand, .sign-in-card h1, .panel-heading h1, .welcome-card h2,
+.account-sidebar h2, .setting-card h2, .cookie-banner h2 {
+  font-family: "Manrope", "Inter", ui-sans-serif, sans-serif;
+}
+.sign-in-card h1 { font-weight: 700; letter-spacing: -.045em; }
+.email-auth-form label { font-family: "Inter", ui-sans-serif, sans-serif; font-weight: 600; letter-spacing: 0; }
+.email-auth-form input { font-family: "Inter", ui-sans-serif, sans-serif; font-size: .96rem; }
+.email-submit-button, .google-button { font-family: "Inter", ui-sans-serif, sans-serif; font-weight: 650; }
+.auth-divider { margin: 18px 0; font-weight: 600; letter-spacing: .01em; }
