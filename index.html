@@ -10,7 +10,7 @@
       --teal: #123F43;
       --mint: #B5D8CF;
       --white: #FFFFFF;
-      --slate: #687B78;
+      --slate: #526763;
       --blue: #4B91B8;
       --ice: #EAF5F8;
       --ink: #173638;
@@ -19,7 +19,19 @@
       --shadow: 0 18px 55px rgba(18, 63, 67, .12);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #1B617A;
+      outline-offset: 3px;
+      border-radius: 5px;
+    }
+    .skip-link {
+      position: fixed; z-index: 100; top: 10px; left: 10px;
+      padding: 10px 15px; background: white; color: var(--teal);
+      border: 2px solid var(--teal); border-radius: 8px;
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
     body {
       margin: 0;
       color: var(--ink);
@@ -43,7 +55,7 @@
     }
     .brand { font-size: 1.55rem; font-weight: 800; letter-spacing: -.065em; color: var(--teal); white-space: nowrap; }
     .brand span { color: #62AFA7; }
-    .nav-links { display: flex; align-items: center; gap: 27px; font-size: .9rem; font-weight: 600; color: #45615F; }
+    .nav-links { display: flex; align-items: center; gap: 27px; font-size: .9rem; font-weight: 600; color: #355653; }
     .nav-links a { transition: color .2s ease; }
     .nav-links a:hover { color: var(--blue); }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
@@ -91,7 +103,7 @@
     .section { padding: 92px 24px; }
     .container { max-width: 1160px; margin: auto; }
     .section-heading { max-width: 650px; margin: 0 auto 42px; text-align: center; }
-    .kicker { color: #4B91B8; font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .kicker { color: #286078; font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
     h2 { color: var(--teal); font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.05em; line-height: 1.1; margin: 10px 0 14px; }
     .section-heading p, .muted { color: var(--slate); }
     .service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 900px; margin: auto; }
@@ -127,6 +139,16 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
     .copyright { max-width: 1160px; margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.48); font-size: .78rem; }
     .reveal { opacity: 0; transform: translateY(34px); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; animation: none !important; }
+      .hero-inner { animation: none !important; }
+    }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
     @supports (animation-timeline: view()) {
       .reveal { animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
@@ -161,6 +183,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="topline"></div>
   <header class="site-header" id="header">
     <nav class="nav-wrap" aria-label="Main navigation">
@@ -175,12 +198,12 @@
       <div class="nav-actions">
         <button class="lang-btn" id="languageToggle" type="button" aria-label="Change language">ES · Español</button>
         <a class="btn" href="#contact" data-en="Get a Quote" data-es="Solicitar cotización">Get a Quote</a>
-        <button class="menu-btn" id="menuToggle" type="button" aria-label="Open menu">☰</button>
+        <button class="menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false">☰</button>
       </div>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero" id="home">
       <div class="hero-inner">
         <div class="eyebrow" data-en="A fresh start begins at home" data-es="Un nuevo comienzo empieza en casa">A fresh start begins at home</div>
@@ -213,7 +236,7 @@
             <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85" alt="Modern apartment interior" loading="lazy">
             <div class="service-copy">
               <h3 data-en="Apartment Cleaning" data-es="Limpieza de apartamentos">Apartment Cleaning</h3>
-              <p data-en="Practical cleaning for apartments, from everyday spaces to move-related needs." data-es="Limpieza práctica para apartamentos, desde espacios cotidianos hasta necesidades relacionadas con mudanzas.">Practical cleaning for apartments, from everyday spaces to move-related needs.</p>
+              <p data-en="Cleaning for apartments, with attention to the details that matter." data-es="Limpieza de apartamentos, con atención a los detalles que importan.">Practical cleaning for apartments, from everyday spaces to move-related needs.</p>
             </div>
           </article>
         </div>
@@ -278,7 +301,7 @@
         <a href="#contact" data-en="Contact" data-es="Contacto">Contact</a>
       </div>
     </div>
-    <div class="copyright">© <span id="year"></span> GlowMaid. <span data-en="Prototype preview — not yet published." data-es="Vista previa del prototipo — aún no publicado.">Prototype preview — not yet published.</span></div>
+    <div class="copyright">© <span id="year"></span> GlowMaid. <span data-en="All rights reserved." data-es="Todos los derechos reservados.">All rights reserved.</span></div>
   </footer>
 
   <script>
@@ -302,13 +325,27 @@
       setLanguage(currentLanguage === 'en' ? 'es' : 'en');
     });
 
+    function closeMenu() {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation menu');
+    }
+
     menuToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', navLinks.classList.contains('open'));
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
     });
 
     navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => navLinks.classList.remove('open'));
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+        closeMenu();
+        menuToggle.focus();
+      }
     });
 
     document.getElementById('year').textContent = new Date().getFullYear();
