@@ -1,5 +1,6 @@
 import { verifyPasswordResetCode, confirmPasswordReset, checkActionCode, applyActionCode } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import { auth, firebaseConfigured } from "./auth.js";
+import { firebaseConfig } from "./firebase-config.js";
 
 const $ = (selector) => document.querySelector(selector);
 const title = $("#pageTitle");
@@ -57,7 +58,7 @@ async function initializeAction() {
     showAccountLink();
     return;
   }
-  if (linkApiKey && linkApiKey !== (await import("./firebase-config.js")).firebaseConfig.apiKey) {
+  if (linkApiKey && linkApiKey !== firebaseConfig.apiKey) {
     title.textContent = "Link not recognized";
     intro.textContent = "This link was created for a different Firebase project.";
     showStatus("Request a new link from the GlowMaid sign-in page.", { error: true });
