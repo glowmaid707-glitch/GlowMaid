@@ -166,3 +166,49 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 .email-auth-form input { font-family: "Inter", ui-sans-serif, sans-serif; font-size: .96rem; }
 .email-submit-button, .google-button { font-family: "Inter", ui-sans-serif, sans-serif; font-weight: 650; }
 .auth-divider { margin: 18px 0; font-weight: 600; letter-spacing: .01em; }
+
+
+/* Clear, separate rounded fields for the email and password form. */
+.email-auth-form {
+  gap: 10px;
+}
+.email-auth-form label {
+  display: block;
+  margin-top: 7px;
+  margin-bottom: -3px;
+  color: var(--ink);
+  font-size: .86rem;
+  font-weight: 650;
+}
+.email-auth-form input {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 16px;
+  border: 1px solid #C8D8D3;
+  border-radius: 14px;
+  background: #FBFDFC;
+  color: var(--ink);
+  font-size: .96rem;
+  line-height: 1.4;
+  box-shadow: inset 0 1px 2px rgba(18,63,67,.025);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.email-auth-form input::placeholder {
+  color: #879691;
+  opacity: 1;
+}
+.email-auth-form input:hover {
+  border-color: #9DBAB2;
+}
+.email-auth-form input:focus {
+  border-color: #397C80;
+  outline: none;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(57,124,128,.12);
+}
+.email-submit-button {
+  min-height: 52px;
+  margin-top: 8px;
+  border-radius: 14px;
+}
