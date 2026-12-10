@@ -1,0 +1,13 @@
+import { onAuthStateChanged, signInWithPopup, signInWithRedirect, getRedirectResult, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { auth, googleProvider, firebaseConfigured } from "./auth.js";
+const signInButton=document.getElementById("googleSignIn"), signOutButton=document.getElementById("signOut"), status=document.getElementById("authStatus"), panel=document.getElementById("accountPanel"), notice=document.getElementById("setupNotice"), nameEl=document.getElementById("userName"), emailEl=document.getElementById("userEmail"), photoEl=document.getElementById("userPhoto");
+function message(value,error=false){status.textContent=value;status.dataset.error=String(error);}
+function explain(error){return({"auth/popup-closed-by-user":"The sign-in window was closed before finishing.","auth/popup-blocked":"Your browser blocked the sign-in window. Allow pop-ups and try again.","auth/unauthorized-domain":"This website domain has not been authorized in Firebase yet.","auth/network-request-failed":"Network connection failed. Check your connection and try again."})[error.code]||"Sign-in could not be completed. Please try again.";}
+if(!firebaseConfigured){notice.hidden=false;signInButton.disabled=true;message("Google sign-in is not connected yet. Firebase setup is required.",true);}
+else{
+ notice.hidden=true;
+ try{await getRedirectResult(auth);}catch(error){message(explain(error),true);}
+ signInButton.addEventListener("click",async()=>{signInButton.disabled=true;message("Connecting securely to Google…");try{if(matchMedia("(max-width: 700px)").matches){await signInWithRedirect(auth,googleProvider);}else{await signInWithPopup(auth,googleProvider);}}catch(error){message(explain(error),true);signInButton.disabled=false;}});
+ signOutButton.addEventListener("click",async()=>{signOutButton.disabled=true;try{await signOut(auth);message("You have signed out.");}catch{message("Sign-out could not be completed. Please try again.",true);}finally{signOutButton.disabled=false;}});
+ onAuthStateChanged(auth,user=>{const signedIn=Boolean(user);panel.hidden=!signedIn;signInButton.hidden=signedIn;if(signedIn){nameEl.textContent=user.displayName||"GlowMaid customer";emailEl.textContent=user.email||"";if(user.photoURL){photoEl.src=user.photoURL;photoEl.hidden=false;}else{photoEl.hidden=true;photoEl.removeAttribute("src");}message("You're signed in with Google.");}});
+}
