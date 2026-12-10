@@ -1,4 +1,4 @@
-import { onAuthStateChanged, signInWithPopup, signInWithRedirect, getRedirectResult, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { onAuthStateChanged, signInWithPopup, signInWithRedirect, getRedirectResult, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import { auth, googleProvider, firebaseConfigured } from "./auth.js";
 const signInButton=document.getElementById("googleSignIn"), signOutButton=document.getElementById("signOut"), status=document.getElementById("authStatus"), panel=document.getElementById("accountPanel"), notice=document.getElementById("setupNotice"), nameEl=document.getElementById("userName"), emailEl=document.getElementById("userEmail"), photoEl=document.getElementById("userPhoto");
 function message(value,error=false){status.textContent=value;status.dataset.error=String(error);}
