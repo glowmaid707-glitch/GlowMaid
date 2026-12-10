@@ -1,10 +1,10 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 import {
   getAuth,
   GoogleAuthProvider,
   browserLocalPersistence,
   setPersistence
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import { firebaseConfig, firebaseConfigured } from "./firebase-config.js";
 
 export { firebaseConfigured };
