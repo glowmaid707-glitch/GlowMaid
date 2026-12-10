@@ -50,23 +50,28 @@
       background: rgba(255,255,255,.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(18,63,67,.09);
-      transition: box-shadow .25s ease, background .25s ease;
+      transition: transform .28s ease, box-shadow .25s ease, background .25s ease;
     }
     .nav-wrap {
-      max-width: 1160px; margin: auto; padding: 13px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      max-width: 1440px; margin: auto; padding: 15px clamp(24px, 4vw, 64px);
+      display: flex; align-items: center; justify-content: space-between; gap: 30px;
     }
     .brand { font-size: 1.55rem; font-weight: 800; letter-spacing: -.065em; color: var(--teal); white-space: nowrap; }
     .brand span { color: #62AFA7; }
-    .nav-links { display: flex; align-items: center; gap: 27px; font-size: .9rem; font-weight: 600; color: #355653; }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: .9rem; font-weight: 600; color: #355653; }
     .nav-links a { transition: color .2s ease; }
     .nav-links a:hover { color: var(--blue); }
     .nav-links a[aria-current="location"] { color: var(--teal); }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
     .lang-btn {
       border: 1px solid #D5E4E1; background: white; color: var(--teal);
-      padding: 8px 12px; border-radius: 999px; font-size: .82rem; font-weight: 700; cursor: pointer;
+      min-width: 52px; padding: 5px 8px; border-radius: 999px; font-size: .7rem; letter-spacing: .04em; font-weight: 800; cursor: pointer;
     }
+    .site-header.is-hidden { transform: translateY(-105%); }
+    .nav-actions { margin-left: auto; gap: 13px; }
+    .nav-actions .btn { order: 0; }
+    .account-link { order: 2; }
+    .lang-btn { order: 1; }
     .lang-btn:hover { background: var(--ice); }
     .account-link { color: var(--teal); font-size: .88rem; font-weight: 750; white-space: nowrap; padding: 8px 10px; border-radius: 999px; }
     .account-link:hover { background: var(--ice); }
@@ -191,9 +196,12 @@
       .about-grid { gap: 32px; }
     }
     @media (max-width: 640px) {
-      .nav-wrap { padding: 12px 17px; }
+      .nav-wrap { padding: 12px 17px; gap: 8px; }
+      .nav-actions { gap: 6px; }
+      .account-link.has-avatar { width: 38px; height: 38px; }
+      .account-avatar { width: 32px; height: 32px; }
       .brand { font-size: 1.35rem; }
-      .nav-actions .btn { display: none; }
+      .nav-actions .btn { display: inline-flex; padding: 9px 12px; font-size: .78rem; }
       .hero { min-height: 610px; }
       .hero-inner { padding: 80px 21px 130px; }
       .hero p { font-size: 1rem; }
@@ -219,14 +227,11 @@
         <a href="#why" data-en="Why GlowMaid" data-es="Por qué GlowMaid">Why GlowMaid</a>
         <a href="#testimonials" data-en="Testimonials" data-es="Opiniones">Testimonials</a>
         <a href="#contact" data-en="Contact" data-es="Contacto">Contact</a>
-        <a href="cookie-policy.html">Cookie Policy</a>
-        <a href="privacy-policy.html">Privacy</a>
-        <a href="#" data-open-cookie-settings>Cookie settings</a>
       </div>
       <div class="nav-actions">
-        <button class="lang-btn" id="languageToggle" type="button" aria-label="Change language">ES · Español</button>
-        <a class="account-link" data-account-link href="account.html">Sign in</a>
         <a class="btn" href="#contact" data-en="Get a Quote" data-es="Solicitar cotización">Get a Quote</a>
+        <button class="lang-btn" id="languageToggle" type="button" title="Switch to Spanish" aria-label="Switch to Spanish">ES-EN</button>
+        <a class="account-link" data-account-link href="account.html" aria-label="Open your GlowMaid account">Sign in</a>
         <button class="menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false">☰</button>
       </div>
     </nav>
@@ -369,7 +374,12 @@
     const translatable = document.querySelectorAll('[data-en][data-es]');
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
-    let currentLanguage = 'en';
+    const LANGUAGE_KEY = 'glowmaid-language';
+    const savedLanguage = localStorage.getItem(LANGUAGE_KEY);
+    const browserLanguage = (navigator.languages?.[0] || navigator.language || 'en').toLowerCase();
+    let currentLanguage = savedLanguage === 'en' || savedLanguage === 'es'
+      ? savedLanguage
+      : (browserLanguage.startsWith('es') ? 'es' : 'en');
 
     function setLanguage(language) {
       currentLanguage = language;
@@ -377,13 +387,16 @@
       translatable.forEach((element) => {
         element.textContent = element.dataset[language];
       });
-      languageToggle.textContent = language === 'en' ? 'ES · Español' : 'EN · English';
-      languageToggle.setAttribute('aria-label', language === 'en' ? 'Cambiar idioma a español' : 'Change language to English');
+      languageToggle.textContent = 'ES-EN';
+      languageToggle.title = language === 'en' ? 'Switch to Spanish' : 'Cambiar a inglés';
+      languageToggle.setAttribute('aria-label', language === 'en' ? 'Switch to Spanish' : 'Cambiar a inglés');
+      localStorage.setItem(LANGUAGE_KEY, language);
     }
 
     languageToggle.addEventListener('click', () => {
       setLanguage(currentLanguage === 'en' ? 'es' : 'en');
     });
+    setLanguage(currentLanguage);
 
     function closeMenu() {
       navLinks.classList.remove('open');
@@ -411,8 +424,16 @@
     document.getElementById('year').textContent = new Date().getFullYear();
 
     const header = document.getElementById('header');
+    let previousScrollY = window.scrollY;
     window.addEventListener('scroll', () => {
-      header.style.boxShadow = window.scrollY > 8 ? '0 8px 25px rgba(18,63,67,.08)' : 'none';
+      const currentScrollY = window.scrollY;
+      header.style.boxShadow = currentScrollY > 8 ? '0 8px 25px rgba(18,63,67,.08)' : 'none';
+      if (currentScrollY < 80 || currentScrollY < previousScrollY - 3) {
+        header.classList.remove('is-hidden');
+      } else if (currentScrollY > previousScrollY + 3) {
+        header.classList.add('is-hidden');
+      }
+      previousScrollY = currentScrollY;
     }, { passive: true });
 
     // Fallback reveal for browsers without CSS scroll-driven animation support.
