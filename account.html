@@ -21,7 +21,7 @@
     <section class="sign-in-card" id="signInView">
       <p class="eyebrow">Customer account</p>
       <h1>Welcome to GlowMaid</h1>
-      <p class="intro">Sign in securely with your Google account to manage your profile and preferences. Your Google password is never shared with GlowMaid.</p>
+      <p class="intro">Sign in with Google or use your email address and password to manage your GlowMaid account.</p>
       <button class="google-button" id="googleSignIn" type="button">
         <svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true">
           <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
@@ -31,6 +31,22 @@
         </svg>
         Continue with Google
       </button>
+      <div class="auth-divider"><span>or use email</span></div>
+      <form class="email-auth-form" id="emailAuthForm">
+        <label for="authEmail">Email address</label>
+        <input id="authEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="authPassword">Password</label>
+        <input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required>
+        <div id="confirmPasswordGroup" hidden>
+          <label for="authConfirmPassword">Confirm password</label>
+          <input id="authConfirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Enter your password again" disabled>
+        </div>
+        <button class="email-submit-button" id="emailSubmit" type="submit">Sign in with email</button>
+      </form>
+      <div class="email-auth-links">
+        <button type="button" id="toggleAuthMode">Create an account</button>
+        <button type="button" id="forgotPassword">Forgot password?</button>
+      </div>
       <p class="status" id="authStatus" role="status" aria-live="polite">Checking sign-in setup…</p>
       <div class="setup-notice" id="setupNotice" hidden>
         Google sign-in is not connected yet. The site owner must enable Google Authentication and add the Firebase web configuration.
@@ -76,7 +92,7 @@
             </div>
           </div>
           <div class="info-grid">
-            <div class="info-card"><span>Account provider</span><strong>Google</strong></div>
+            <div class="info-card"><span>Account provider</span><strong data-account-provider>—</strong></div>
             <div class="info-card"><span>Account status</span><strong>Signed in</strong></div>
           </div>
         </section>
@@ -85,7 +101,7 @@
           <div class="panel-heading">
             <p class="eyebrow">Your details</p>
             <h1>Personal information</h1>
-            <p>This information is provided by your Google account.</p>
+            <p>Your profile details are associated with the sign-in method you use.</p>
           </div>
           <div class="setting-card">
             <h2>Profile</h2>
@@ -93,7 +109,7 @@
               <div class="info-card"><span>Name</span><strong data-user-name></strong></div>
               <div class="info-card"><span>Email address</span><strong data-user-email></strong></div>
             </div>
-            <p style="margin-top:16px">To change your name, email, or profile picture, update them in your Google account. GlowMaid does not change your Google profile.</p>
+            <p style="margin-top:16px">Your email address is managed by your sign-in provider. A profile picture is shown when your provider supplies one.</p>
           </div>
         </section>
 
@@ -105,7 +121,7 @@
           </div>
           <div class="setting-card">
             <h2>Information used for sign-in</h2>
-            <p>When you choose Google sign-in, Firebase Authentication receives your Google account identifier and basic profile information, such as your name, email address, and profile picture when available. GlowMaid uses this to identify your signed-in session.</p>
+            <p>Firebase Authentication securely manages the sign-in method you choose. Google sign-in may provide your name and profile picture; email/password sign-in uses your email address and a password managed by Firebase. GlowMaid uses your account details to identify your signed-in session.</p>
           </div>
           <div class="setting-card">
             <h2>Your account session</h2>
