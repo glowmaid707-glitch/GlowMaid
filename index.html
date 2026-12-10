@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123F43" />
+  <title>GlowMaid | Clean House, Clean Mind</title>
+  <style>
+    :root {
+      --teal: #123F43;
+      --mint: #B5D8CF;
+      --white: #FFFFFF;
+      --slate: #687B78;
+      --blue: #4B91B8;
+      --ice: #EAF5F8;
+      --ink: #173638;
+      --surface: #F7FAF9;
+      --radius: 18px;
+      --shadow: 0 18px 55px rgba(18, 63, 67, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .topline { height: 5px; background: linear-gradient(90deg, var(--teal), var(--mint), var(--blue)); }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(18,63,67,.09);
+      transition: box-shadow .25s ease, background .25s ease;
+    }
+    .nav-wrap {
+      max-width: 1160px; margin: auto; padding: 13px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { font-size: 1.55rem; font-weight: 800; letter-spacing: -.065em; color: var(--teal); white-space: nowrap; }
+    .brand span { color: #62AFA7; }
+    .nav-links { display: flex; align-items: center; gap: 27px; font-size: .9rem; font-weight: 600; color: #45615F; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-btn {
+      border: 1px solid #D5E4E1; background: white; color: var(--teal);
+      padding: 8px 12px; border-radius: 999px; font-size: .82rem; font-weight: 700; cursor: pointer;
+    }
+    .lang-btn:hover { background: var(--ice); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 19px; border-radius: 999px; border: 1px solid transparent;
+      background: var(--teal); color: white; font-weight: 700; font-size: .92rem;
+      cursor: pointer; transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+      box-shadow: 0 8px 22px rgba(18,63,67,.16);
+    }
+    .btn:hover { transform: translateY(-2px); background: #1B5559; }
+    .btn-outline { background: transparent; color: var(--teal); border-color: rgba(18,63,67,.25); box-shadow: none; }
+    .btn-outline:hover { background: var(--ice); }
+    .menu-btn { display: none; border: 0; background: transparent; color: var(--teal); font-size: 1.5rem; cursor: pointer; }
+    .hero {
+      position: relative; overflow: hidden; min-height: 590px;
+      background: linear-gradient(115deg, rgba(8,48,52,.88), rgba(18,63,67,.66) 52%, rgba(30,94,105,.36)),
+        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85") center/cover;
+      display: flex; align-items: center; color: white;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: auto -10% -170px -10%; height: 260px;
+      background: linear-gradient(90deg, rgba(181,216,207,.95), rgba(234,245,248,.96));
+      border-radius: 50% 50% 0 0 / 25% 25% 0 0; transform: rotate(-3deg);
+      opacity: .96;
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%;
+      border: 1px solid rgba(181,216,207,.35); right: -150px; top: -260px;
+      box-shadow: 0 0 0 35px rgba(181,216,207,.06), 0 0 0 75px rgba(181,216,207,.04);
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 1160px; width: 100%; margin: auto; padding: 90px 24px 130px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .75rem; font-weight: 800; color: var(--mint); }
+    h1 { max-width: 720px; margin: 17px 0 18px; font-size: clamp(2.7rem, 6vw, 5.25rem); line-height: 1.02; letter-spacing: -.065em; }
+    .hero p { max-width: 560px; color: rgba(255,255,255,.86); font-size: 1.12rem; margin: 0 0 29px; }
+    .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero .btn-outline { color: white; border-color: rgba(255,255,255,.55); }
+    .hero .btn-outline:hover { background: rgba(255,255,255,.12); }
+    .hero-note { margin-top: 34px; color: rgba(255,255,255,.75); font-size: .82rem; }
+    .section { padding: 92px 24px; }
+    .container { max-width: 1160px; margin: auto; }
+    .section-heading { max-width: 650px; margin: 0 auto 42px; text-align: center; }
+    .kicker { color: #4B91B8; font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { color: var(--teal); font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.05em; line-height: 1.1; margin: 10px 0 14px; }
+    .section-heading p, .muted { color: var(--slate); }
+    .service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 900px; margin: auto; }
+    .service-card { background: white; border: 1px solid #E5EEEB; border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 35px rgba(18,63,67,.06); transition: transform .3s ease, box-shadow .3s ease; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .service-card img { width: 100%; height: 245px; object-fit: cover; display: block; }
+    .service-copy { padding: 23px 24px 25px; }
+    .service-copy h3 { color: var(--teal); margin: 0 0 7px; font-size: 1.25rem; }
+    .service-copy p { color: var(--slate); margin: 0; font-size: .95rem; }
+    .about-band { background: var(--ice); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 58px; align-items: center; }
+    .about-photo { min-height: 390px; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); }
+    .about-photo img { width: 100%; height: 100%; min-height: 390px; object-fit: cover; display: block; }
+    .about-copy p { color: var(--slate); max-width: 510px; }
+    .simple-points { display: grid; gap: 13px; margin: 25px 0 30px; }
+    .point { display: flex; align-items: center; gap: 12px; color: #355653; font-weight: 650; }
+    .check { width: 24px; height: 24px; flex: 0 0 24px; display: grid; place-items: center; border-radius: 50%; background: var(--mint); color: var(--teal); font-size: .8rem; }
+    .why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .why-card { padding: 26px; border: 1px solid #E5EEEB; border-radius: var(--radius); background: white; }
+    .why-icon { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: var(--ice); color: var(--teal); font-size: 1.2rem; margin-bottom: 17px; }
+    .why-card h3 { margin: 0 0 7px; color: var(--teal); font-size: 1.05rem; }
+    .why-card p { color: var(--slate); font-size: .92rem; margin: 0; }
+    .quote-section { background: var(--teal); color: white; text-align: center; position: relative; overflow: hidden; }
+    .quote-section::before { content:""; position:absolute; width:430px; height:430px; border:1px solid rgba(181,216,207,.18); border-radius:50%; top:-280px; left:-100px; box-shadow:0 0 0 35px rgba(181,216,207,.04),0 0 0 75px rgba(181,216,207,.03); }
+    .quote-section h2 { color: white; }
+    .quote-section p { color: rgba(255,255,255,.76); max-width: 560px; margin: 0 auto 25px; }
+    .quote-section .btn { background: var(--mint); color: var(--teal); box-shadow: none; }
+    footer { background: #0D3033; color: white; padding: 42px 24px 25px; }
+    .footer-inner { max-width: 1160px; margin: auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 30px; }
+    .footer-brand { font-size: 1.45rem; font-weight: 800; letter-spacing: -.06em; }
+    .footer-brand span { color: var(--mint); }
+    footer p, footer a { color: rgba(255,255,255,.68); font-size: .9rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .copyright { max-width: 1160px; margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.48); font-size: .78rem; }
+    .reveal { opacity: 0; transform: translateY(34px); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @supports (animation-timeline: view()) {
+      .reveal { animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+    }
+    @keyframes reveal-in { to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-inner { animation: hero-enter .8s ease-out both; }
+      @keyframes hero-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    }
+    @media (max-width: 850px) {
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 18px 24px 22px; background: white; border-bottom: 1px solid #E5EEEB; flex-direction: column; align-items: flex-start; gap: 17px; }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+      .nav-wrap { gap: 12px; }
+      .nav-actions { margin-left: auto; }
+      .about-grid { gap: 32px; }
+    }
+    @media (max-width: 640px) {
+      .nav-wrap { padding: 12px 17px; }
+      .brand { font-size: 1.35rem; }
+      .nav-actions .btn { display: none; }
+      .hero { min-height: 610px; }
+      .hero-inner { padding: 80px 21px 130px; }
+      .hero p { font-size: 1rem; }
+      .section { padding: 70px 19px; }
+      .service-grid, .about-grid, .why-grid { grid-template-columns: 1fr; }
+      .service-card img { height: 220px; }
+      .about-photo, .about-photo img { min-height: 280px; }
+      .footer-inner { flex-direction: column; }
+      .footer-links { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header" id="header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="GlowMaid home">Glow<span>Maid</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" data-en="Home" data-es="Inicio">Home</a>
+        <a href="#services" data-en="Services" data-es="Servicios">Services</a>
+        <a href="#about" data-en="About" data-es="Nosotros">About</a>
+        <a href="#why" data-en="Why GlowMaid" data-es="Por qué GlowMaid">Why GlowMaid</a>
+        <a href="#contact" data-en="Contact" data-es="Contacto">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="lang-btn" id="languageToggle" type="button" aria-label="Change language">ES · Español</button>
+        <a class="btn" href="#contact" data-en="Get a Quote" data-es="Solicitar cotización">Get a Quote</a>
+        <button class="menu-btn" id="menuToggle" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="eyebrow" data-en="A fresh start begins at home" data-es="Un nuevo comienzo empieza en casa">A fresh start begins at home</div>
+        <h1 data-en="A cleaner home. A clearer mind." data-es="Un hogar más limpio. Una mente más tranquila.">A cleaner home. A clearer mind.</h1>
+        <p data-en="Thoughtful house and apartment cleaning, with care in every detail." data-es="Limpieza cuidadosa de casas y apartamentos, con atención a cada detalle.">Thoughtful house and apartment cleaning, with care in every detail.</p>
+        <div class="hero-buttons">
+          <a class="btn" href="#contact" data-en="Request a Quote" data-es="Solicitar cotización">Request a Quote</a>
+          <a class="btn btn-outline" href="#services" data-en="Explore Services" data-es="Ver servicios">Explore Services</a>
+        </div>
+        <div class="hero-note" data-en="House cleaning · Apartment cleaning" data-es="Limpieza de casas · Limpieza de apartamentos">House cleaning · Apartment cleaning</div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="kicker" data-en="What we do" data-es="Lo que hacemos">What we do</div>
+          <h2 data-en="A clean space makes room for living." data-es="Un espacio limpio deja más espacio para vivir.">A clean space makes room for living.</h2>
+          <p data-en="Straightforward cleaning services for the spaces you call home." data-es="Servicios de limpieza para los espacios que llamas hogar.">Straightforward cleaning services for the spaces you call home.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="Bright, tidy living room" loading="lazy">
+            <div class="service-copy">
+              <h3 data-en="House Cleaning" data-es="Limpieza de casas">House Cleaning</h3>
+              <p data-en="A refreshed, comfortable home with attention to the details that matter." data-es="Un hogar renovado y cómodo, con atención a los detalles que importan.">A refreshed, comfortable home with attention to the details that matter.</p>
+            </div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85" alt="Modern apartment interior" loading="lazy">
+            <div class="service-copy">
+              <h3 data-en="Apartment Cleaning" data-es="Limpieza de apartamentos">Apartment Cleaning</h3>
+              <p data-en="Practical cleaning for apartments, from everyday spaces to move-related needs." data-es="Limpieza práctica para apartamentos, desde espacios cotidianos hasta necesidades relacionadas con mudanzas.">Practical cleaning for apartments, from everyday spaces to move-related needs.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-band" id="about">
+      <div class="container about-grid">
+        <div class="about-photo reveal">
+          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85" alt="Bright, carefully maintained home interior" loading="lazy">
+        </div>
+        <div class="about-copy reveal">
+          <div class="kicker" data-en="A little about us" data-es="Un poco sobre nosotros">A little about us</div>
+          <h2 data-en="Care you can see in the details." data-es="Cuidado que se nota en los detalles.">Care you can see in the details.</h2>
+          <p data-en="GlowMaid is focused on helping make homes feel clean, comfortable, and cared for. We believe the little details make a meaningful difference." data-es="GlowMaid se enfoca en ayudar a que los hogares se sientan limpios, cómodos y bien cuidados. Creemos que los pequeños detalles hacen una gran diferencia.">GlowMaid is focused on helping make homes feel clean, comfortable, and cared for. We believe the little details make a meaningful difference.</p>
+          <div class="simple-points">
+            <div class="point"><span class="check">✓</span><span data-en="Attention to detail" data-es="Atención a los detalles">Attention to detail</span></div>
+            <div class="point"><span class="check">✓</span><span data-en="House and apartment cleaning" data-es="Limpieza de casas y apartamentos">House and apartment cleaning</span></div>
+            <div class="point"><span class="check">✓</span><span data-en="A thoughtful approach to every space" data-es="Un enfoque cuidadoso para cada espacio">A thoughtful approach to every space</span></div>
+          </div>
+          <a class="btn btn-outline" href="#contact" data-en="Talk with us" data-es="Comunícate con nosotros">Talk with us</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="kicker" data-en="The GlowMaid approach" data-es="El enfoque de GlowMaid">The GlowMaid approach</div>
+          <h2 data-en="The little things matter." data-es="Los pequeños detalles importan.">The little things matter.</h2>
+          <p data-en="A simple promise: treat every space with care and respect." data-es="Una promesa sencilla: tratar cada espacio con cuidado y respeto.">A simple promise: treat every space with care and respect.</p>
+        </div>
+        <div class="why-grid">
+          <article class="why-card reveal"><div class="why-icon">✧</div><h3 data-en="Detail-minded" data-es="Atención al detalle">Detail-minded</h3><p data-en="We value the finishing touches that help a room feel refreshed." data-es="Valoramos los toques finales que ayudan a que una habitación se sienta renovada.">We value the finishing touches that help a room feel refreshed.</p></article>
+          <article class="why-card reveal"><div class="why-icon">⌂</div><h3 data-en="Home-focused" data-es="Enfoque en el hogar">Home-focused</h3><p data-en="Cleaning support for houses and apartments, shaped around each space." data-es="Apoyo de limpieza para casas y apartamentos, adaptado a cada espacio.">Cleaning support for houses and apartments, shaped around each space.</p></article>
+          <article class="why-card reveal"><div class="why-icon">♡</div><h3 data-en="Care in every visit" data-es="Cuidado en cada visita">Care in every visit</h3><p data-en="A considerate approach to the spaces where everyday life happens." data-es="Un enfoque considerado para los espacios donde transcurre la vida diaria.">A considerate approach to the spaces where everyday life happens.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quote-section" id="contact">
+      <div class="container reveal">
+        <div class="kicker" style="color:var(--mint)" data-en="Let's get started" data-es="Comencemos">Let's get started</div>
+        <h2 data-en="Ready for a fresher-feeling space?" data-es="¿Listo para un espacio que se sienta renovado?">Ready for a fresher-feeling space?</h2>
+        <p data-en="Contact GlowMaid to ask about house or apartment cleaning and request a quote." data-es="Comunícate con GlowMaid para preguntar sobre la limpieza de casas o apartamentos y solicitar una cotización.">Contact GlowMaid to ask about house or apartment cleaning and request a quote.</p>
+        <a class="btn" href="mailto:hello@example.com" data-en="Contact GlowMaid" data-es="Contactar a GlowMaid">Contact GlowMaid</a>
+        <div style="font-size:.78rem;opacity:.58;margin-top:14px" data-en="Prototype contact link — replace before launch" data-es="Enlace de contacto de prueba — reemplazar antes de publicar">Prototype contact link — replace before launch</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Glow<span>Maid</span></div>
+        <p data-en="Clean House, Clean Mind." data-es="Casa limpia, mente limpia.">Clean House, Clean Mind.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home" data-en="Home" data-es="Inicio">Home</a>
+        <a href="#services" data-en="Services" data-es="Servicios">Services</a>
+        <a href="#about" data-en="About" data-es="Nosotros">About</a>
+        <a href="#contact" data-en="Contact" data-es="Contacto">Contact</a>
+      </div>
+    </div>
+    <div class="copyright">© <span id="year"></span> GlowMaid. <span data-en="Prototype preview — not yet published." data-es="Vista previa del prototipo — aún no publicado.">Prototype preview — not yet published.</span></div>
+  </footer>
+
+  <script>
+    const languageToggle = document.getElementById('languageToggle');
+    const translatable = document.querySelectorAll('[data-en][data-es]');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    let currentLanguage = 'en';
+
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
+      translatable.forEach((element) => {
+        element.textContent = element.dataset[language];
+      });
+      languageToggle.textContent = language === 'en' ? 'ES · Español' : 'EN · English';
+      languageToggle.setAttribute('aria-label', language === 'en' ? 'Cambiar idioma a español' : 'Change language to English');
+    }
+
+    languageToggle.addEventListener('click', () => {
+      setLanguage(currentLanguage === 'en' ? 'es' : 'en');
+    });
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', navLinks.classList.contains('open'));
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.style.boxShadow = window.scrollY > 8 ? '0 8px 25px rgba(18,63,67,.08)' : 'none';
+    }, { passive: true });
+
+    // Fallback reveal for browsers without CSS scroll-driven animation support.
+    if (!CSS.supports('animation-timeline: view()')) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+    }
+  </script>
+</body>
+</html>
