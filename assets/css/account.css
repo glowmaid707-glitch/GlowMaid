@@ -139,3 +139,6 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 .cookie-customize label { display: flex; align-items: center; gap: 10px; color: var(--teal); font-size: .9rem; font-weight: 700; }
 .cookie-customize input { width: 18px; height: 18px; accent-color: var(--teal); }
 .cookie-banner a { color: var(--teal); font-weight: 700; text-decoration: underline; }
+
+.account-side-link { display:block; margin:4px 0; padding:9px 12px 9px 43px; border-radius:10px; color:var(--slate); font-size:.88rem; font-weight:650; text-decoration:none; }
+.account-side-link:hover { background:#F3F8F6; color:var(--teal); }
