@@ -4,42 +4,137 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123F43">
-  <meta name="description" content="Sign in to your GlowMaid account using Google.">
-  <title>Sign in | GlowMaid</title>
+  <meta name="description" content="Manage your GlowMaid customer account, privacy, and cookie preferences.">
+  <title>My Account | GlowMaid</title>
   <link rel="stylesheet" href="assets/css/account.css">
   <script type="module" src="assets/js/account.js"></script>
 </head>
 <body>
-  <main class="account-card">
+  <div class="account-topbar"></div>
+  <header class="account-header">
     <a class="brand" href="index.html" aria-label="GlowMaid home">Glow<span>Maid</span></a>
-    <div class="eyebrow">Customer account</div>
-    <h1>Welcome to GlowMaid</h1>
-    <p class="intro">Sign in securely with your Google account. Your Google password is never shared with GlowMaid.</p>
+    <a class="back-home" href="index.html">← Back to website</a>
+  </header>
 
-    <button class="google-button" id="googleSignIn" type="button">
-      <svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true">
-        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.74 7.18l7.72 5.99c4.51-4.17 7.09-10.31 7.09-17.64z"/>
-        <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.56 10.78l7.97-6.19z"/>
-        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.72-5.99c-2.14 1.44-4.89 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-      </svg>
-      Continue with Google
-    </button>
-
-    <p class="status" id="authStatus" role="status" aria-live="polite">Checking sign-in setup…</p>
-
-    <div class="setup-notice" id="setupNotice" hidden>
-      Google sign-in is not connected yet. The site owner must create a Firebase project, enable Google Authentication, and add the project's web configuration before customers can sign in.
-    </div>
-
-    <section class="account-panel" id="accountPanel" hidden aria-live="polite">
-      <img class="avatar" id="userPhoto" alt="" hidden>
-      <p class="user-name" id="userName"></p>
-      <p class="user-email" id="userEmail"></p>
-      <button class="secondary-button" id="signOut" type="button">Sign out</button>
+  <main class="account-shell">
+    <section class="sign-in-card" id="signInView">
+      <p class="eyebrow">Customer account</p>
+      <h1>Welcome to GlowMaid</h1>
+      <p class="intro">Sign in securely with your Google account to manage your profile and preferences. Your Google password is never shared with GlowMaid.</p>
+      <button class="google-button" id="googleSignIn" type="button">
+        <svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.74 7.18l7.72 5.99c4.51-4.17 7.09-10.31 7.09-17.64z"/>
+          <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.72-5.99c-2.14 1.44-4.89 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        Continue with Google
+      </button>
+      <p class="status" id="authStatus" role="status" aria-live="polite">Checking sign-in setup…</p>
+      <div class="setup-notice" id="setupNotice" hidden>
+        Google sign-in is not connected yet. The site owner must enable Google Authentication and add the Firebase web configuration.
+      </div>
     </section>
 
-    <a class="back-link" href="index.html">← Back to GlowMaid</a>
+    <section class="account-layout" id="accountDashboard" hidden>
+      <aside class="account-sidebar" aria-label="Account navigation">
+        <div class="profile-summary">
+          <img data-user-photo alt="" hidden>
+          <div class="profile-summary-copy">
+            <strong data-user-name>GlowMaid customer</strong>
+            <span data-user-email></span>
+          </div>
+        </div>
+        <p class="sidebar-label">Account</p>
+        <nav class="account-nav" aria-label="Account sections">
+          <button class="active" type="button" data-account-tab="overview"><span class="nav-icon">⌂</span> Overview</button>
+          <button type="button" data-account-tab="profile"><span class="nav-icon">◎</span> Personal information</button>
+          <button type="button" data-account-tab="privacy"><span class="nav-icon">◇</span> Privacy & data</button>
+          <button type="button" data-account-tab="cookies"><span class="nav-icon">◌</span> Cookie preferences</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <button class="sign-out-button" id="signOut" type="button"><span class="nav-icon">↪</span> Sign out</button>
+        </div>
+      </aside>
+
+      <div class="account-content">
+        <section data-account-panel="overview">
+          <div class="panel-heading">
+            <p class="eyebrow">Your account</p>
+            <h1>Welcome to GlowMaid</h1>
+            <p>Manage your account details and privacy preferences in one place.</p>
+          </div>
+          <div class="welcome-card">
+            <img data-user-photo alt="" hidden>
+            <div>
+              <h2>Welcome, <span data-user-name>GlowMaid customer</span></h2>
+              <p data-user-email></p>
+            </div>
+          </div>
+          <div class="info-grid">
+            <div class="info-card"><span>Account provider</span><strong>Google</strong></div>
+            <div class="info-card"><span>Account status</span><strong>Signed in</strong></div>
+          </div>
+        </section>
+
+        <section data-account-panel="profile" hidden>
+          <div class="panel-heading">
+            <p class="eyebrow">Your details</p>
+            <h1>Personal information</h1>
+            <p>This information is provided by your Google account.</p>
+          </div>
+          <div class="setting-card">
+            <h2>Profile</h2>
+            <div class="info-grid">
+              <div class="info-card"><span>Name</span><strong data-user-name></strong></div>
+              <div class="info-card"><span>Email address</span><strong data-user-email></strong></div>
+            </div>
+            <p style="margin-top:16px">To change your name, email, or profile picture, update them in your Google account. GlowMaid does not change your Google profile.</p>
+          </div>
+        </section>
+
+        <section data-account-panel="privacy" hidden>
+          <div class="panel-heading">
+            <p class="eyebrow">Your choices</p>
+            <h1>Privacy & data</h1>
+            <p>Understand what account information GlowMaid receives when you sign in.</p>
+          </div>
+          <div class="setting-card">
+            <h2>Information used for sign-in</h2>
+            <p>When you choose Google sign-in, Firebase Authentication receives your Google account identifier and basic profile information, such as your name, email address, and profile picture when available. GlowMaid uses this to identify your signed-in session.</p>
+          </div>
+          <div class="setting-card">
+            <h2>Your account session</h2>
+            <p>Your sign-in session is managed by Firebase Authentication on this device. You can end the session at any time using Sign out in the left navigation.</p>
+          </div>
+          <a class="policy-link" href="privacy-policy.html">Read the Privacy Policy</a>
+        </section>
+
+        <section data-account-panel="cookies" hidden>
+          <div class="panel-heading">
+            <p class="eyebrow">Your choices</p>
+            <h1>Cookie preferences</h1>
+            <p>Choose whether optional analytics cookies may be used on this device.</p>
+          </div>
+          <div class="setting-card">
+            <div class="setting-row">
+              <div><h2>Strictly necessary storage</h2><p>Used for essential site functions and sign-in. These cannot be switched off here.</p></div>
+              <strong>Always on</strong>
+            </div>
+          </div>
+          <div class="setting-card">
+            <div class="setting-row">
+              <div><h2>Analytics cookies</h2><p>Help understand how visitors use the website. No analytics service is currently connected.</p></div>
+              <input id="analyticsCookies" type="checkbox" aria-label="Allow optional analytics cookies">
+            </div>
+          </div>
+          <button class="primary-button" id="saveCookiePreferences" type="button">Save preferences</button>
+          <button class="secondary-button" id="resetCookiePreferences" type="button">Reset optional preferences</button>
+          <p class="cookie-status" id="accountCookieStatus" role="status" aria-live="polite"></p>
+          <a class="policy-link" href="cookie-policy.html">Read the Cookie Policy</a>
+        </section>
+      </div>
+    </section>
   </main>
 </body>
 </html>
