@@ -16,6 +16,7 @@
     .policy-wrap a{font-weight:700}
     .policy-note{padding:15px 17px;background:#EAF5F8;border-radius:12px}
   </style>
+  <script type="module" src="assets/js/cookie-consent.js"></script>
 </head>
 <body>
   <div class="account-topbar"></div>
@@ -41,5 +42,19 @@
     <p class="policy-note">This is a starter policy, not legal advice or a confirmation of compliance with every privacy law. Add the business's verified contact details and have the owner review it before launch.</p>
     <p><a href="index.html">Return to GlowMaid</a></p>
   </main>
+  <section class="cookie-banner" id="cookieBanner" aria-label="Cookie preferences" aria-live="polite" hidden>
+    <h2>Your privacy matters</h2>
+    <p>GlowMaid uses essential browser storage for site functions and sign-in. Optional analytics are not currently active. You can accept, reject, or customize optional cookies. Read our <a href="cookie-policy.html">Cookie Policy</a>.</p>
+    <div class="cookie-actions">
+      <button class="cookie-primary" id="acceptCookies" type="button">Accept all</button>
+      <button id="rejectCookies" type="button">Reject optional</button>
+      <button id="customizeCookies" type="button" aria-expanded="false">Customize</button>
+    </div>
+    <div class="cookie-customize" id="cookieCustomize" hidden>
+      <label><input type="checkbox" checked disabled> Strictly necessary storage (always on)</label>
+      <label style="margin-top:12px"><input type="checkbox" id="cookieAnalytics"> Optional analytics cookies</label>
+      <div class="cookie-actions"><button class="cookie-primary" id="saveCustomCookies" type="button">Save my choices</button></div>
+    </div>
+  </section>
 </body>
 </html>
