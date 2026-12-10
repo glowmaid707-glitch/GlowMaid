@@ -64,6 +64,8 @@
       padding: 8px 12px; border-radius: 999px; font-size: .82rem; font-weight: 700; cursor: pointer;
     }
     .lang-btn:hover { background: var(--ice); }
+    .account-link { color: var(--teal); font-size: .88rem; font-weight: 750; white-space: nowrap; padding: 8px 10px; border-radius: 999px; }
+    .account-link:hover { background: var(--ice); }
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
       padding: 12px 19px; border-radius: 999px; border: 1px solid transparent;
@@ -197,6 +199,7 @@
       </div>
       <div class="nav-actions">
         <button class="lang-btn" id="languageToggle" type="button" aria-label="Change language">ES · Español</button>
+        <a class="account-link" data-account-link href="account.html">Sign in</a>
         <a class="btn" href="#contact" data-en="Get a Quote" data-es="Solicitar cotización">Get a Quote</a>
         <button class="menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false">☰</button>
       </div>
@@ -304,6 +307,7 @@
     <div class="copyright">© <span id="year"></span> GlowMaid. <span data-en="All rights reserved." data-es="Todos los derechos reservados.">All rights reserved.</span></div>
   </footer>
 
+  <script type="module" src="assets/js/auth-nav.js"></script>
   <script>
     const languageToggle = document.getElementById('languageToggle');
     const translatable = document.querySelectorAll('[data-en][data-es]');
